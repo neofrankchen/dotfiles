@@ -21,3 +21,6 @@ vscode "anysphere.remote-ssh"
 vscode "openai.chatgpt"
 vscode "ritwickdey.liveserver"
 vscode "vadimcn.vscode-lldb"
+# Command-line fuzzy finder written in Go
+brew "fzf"
+cask "font-meslo-lg-nerd-font"
