@@ -1,26 +1,34 @@
-My Dotfiles
+# Dotfiles
 
-Personal development environment configuration.
+My personal macOS development environment configuration.
 
-Included
+This repository is used to restore my terminal, shell, Homebrew packages, Git settings, and iTerm2-related setup on a new Mac.
 
-* .zshrc
-* .p10k.zsh
-* brew-packages.txt
-* install.sh
+## Features
 
-Requirements
+- Zsh configuration
+- Oh My Zsh
+- Powerlevel10k
+- Homebrew packages managed by Brewfile
+- Git configuration
+- iTerm2 preference folder
+- Environment health check
+- Backup script
+- Update script
 
-* macOS
-* Homebrew
-* Git
+## Project Structure
 
-Clone
-
-git clone https://github.com/neofrankchen/dotfiles.git
-cd dotfiles
-
-Restore
-
-chmod +x install.sh
-./install.sh
+```text
+dotfiles
+├── Brewfile
+├── README.md
+├── install.sh
+├── config
+│   ├── .zshrc
+│   ├── .p10k.zsh
+│   └── .gitconfig
+├── iterm2
+└── scripts
+    ├── backup.sh
+    ├── doctor.sh
+    └── update.sh
