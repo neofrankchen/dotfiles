@@ -2,11 +2,15 @@
 
 set -e
 
-echo "=== Dotfiles Installer ==="
+echo "=================================="
+echo " Dotfiles Installer v2"
+echo "=================================="
+
+DOTFILES_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 # 1. Check macOS
 if [[ "$OSTYPE" != "darwin"* ]]; then
-  echo "This script is for macOS only."
+  echo "This installer is for macOS only."
   exit 1
 fi
 
@@ -18,20 +22,19 @@ else
   echo "Homebrew already installed."
 fi
 
-# 3. Load Homebrew path
+# 3. Load Homebrew environment
 if [[ -x /opt/homebrew/bin/brew ]]; then
   eval "$(/opt/homebrew/bin/brew shellenv)"
 elif [[ -x /usr/local/bin/brew ]]; then
   eval "$(/usr/local/bin/brew shellenv)"
 fi
 
-# 4. Install packages
-if [[ -f brew-packages.txt ]]; then
-  echo "Installing Homebrew packages..."
-  while read package; do
-    [[ -z "$package" ]] && continue
-    brew list "$package" >/dev/null 2>&1 || brew install "$package"
-  done < brew-packages.txt
+# 4. Install packages with Brewfile
+if [[ -f "$DOTFILES_DIR/Brewfile" ]]; then
+  echo "Installing Homebrew packages from Brewfile..."
+  brew bundle --file="$DOTFILES_DIR/Brewfile"
+else
+  echo "Brewfile not found. Skipping Homebrew package installation."
 fi
 
 # 5. Install Oh My Zsh if missing
@@ -45,21 +48,43 @@ fi
 # 6. Backup existing configs
 timestamp=$(date +"%Y%m%d_%H%M%S")
 
-if [[ -f "$HOME/.zshrc" ]]; then
-  cp "$HOME/.zshrc" "$HOME/.zshrc.backup.$timestamp"
+backup_file() {
+  local file="$1"
+  if [[ -f "$HOME/$file" ]]; then
+    cp "$HOME/$file" "$HOME/$file.backup.$timestamp"
+    echo "Backed up $HOME/$file"
+  fi
+}
+
+backup_file ".zshrc"
+backup_file ".p10k.zsh"
+backup_file ".gitconfig"
+
+# 7. Copy config files
+echo "Copying config files..."
+
+if [[ -f "$DOTFILES_DIR/config/.zshrc" ]]; then
+  cp "$DOTFILES_DIR/config/.zshrc" "$HOME/.zshrc"
 fi
 
-if [[ -f "$HOME/.p10k.zsh" ]]; then
-  cp "$HOME/.p10k.zsh" "$HOME/.p10k.zsh.backup.$timestamp"
+if [[ -f "$DOTFILES_DIR/config/.p10k.zsh" ]]; then
+  cp "$DOTFILES_DIR/config/.p10k.zsh" "$HOME/.p10k.zsh"
 fi
 
-# 7. Copy dotfiles
-echo "Copying dotfiles..."
-cp .zshrc "$HOME/.zshrc"
-cp .p10k.zsh "$HOME/.p10k.zsh"
+if [[ -f "$DOTFILES_DIR/config/.gitconfig" ]]; then
+  cp "$DOTFILES_DIR/config/.gitconfig" "$HOME/.gitconfig"
+fi
 
-# 8. Done
+# 8. Configure iTerm2 preferences if available
+if [[ -d "$DOTFILES_DIR/iterm2" ]]; then
+  echo "Configuring iTerm2 preferences folder..."
+  defaults write com.googlecode.iterm2 PrefsCustomFolder -string "$DOTFILES_DIR/iterm2"
+  defaults write com.googlecode.iterm2 LoadPrefsFromCustomFolder -bool true
+fi
+
 echo
-echo "Installation complete!"
+echo "=================================="
+echo " Installation complete!"
+echo "=================================="
 echo "Please restart iTerm2 or run:"
 echo "source ~/.zshrc"
