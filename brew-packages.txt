@@ -1,0 +1,7 @@
+eza
+powerlevel10k
+sl
+typespeed
+zoxide
+zsh-autosuggestions
+zsh-syntax-highlighting
