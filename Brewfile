@@ -1,6 +1,8 @@
 tap "romkatv/powerlevel10k"
 # Modern, maintained replacement for ls
 brew "eza"
+# Command-line fuzzy finder written in Go
+brew "fzf"
 # Theme for zsh
 brew "powerlevel10k"
 # Prints a steam locomotive if you type sl instead of ls
@@ -21,6 +23,3 @@ vscode "anysphere.remote-ssh"
 vscode "openai.chatgpt"
 vscode "ritwickdey.liveserver"
 vscode "vadimcn.vscode-lldb"
-# Command-line fuzzy finder written in Go
-brew "fzf"
-cask "font-meslo-lg-nerd-font"
